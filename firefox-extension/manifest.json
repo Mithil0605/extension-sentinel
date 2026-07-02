@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Extension Sentinel",
+  "version": "1.0.0",
+  "description": "Warns before installing risky browser extensions from Mozilla Add-ons.",
+  "permissions": [
+    "activeTab",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://addons.mozilla.org/*"
+  ],
+  "action": {
+    "default_title": "Extension Sentinel",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon.svg"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://addons.mozilla.org/*/firefox/addon/*",
+        "https://addons.mozilla.org/firefox/addon/*"
+      ],
+      "js": [
+        "risk-engine.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "48": "icons/icon.svg"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "extension-sentinel@example.local",
+      "strict_min_version": "109.0"
+    }
+  }
+}

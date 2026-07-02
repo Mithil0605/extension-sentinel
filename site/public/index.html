@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Extension Sentinel checks browser extension URLs for risky permissions and suspicious reputation signals.">
+    <title>Extension Sentinel</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="./favicon.svg" width="34" height="34" alt="">
+        <span>Extension Sentinel</span>
+      </div>
+      <nav aria-label="Primary">
+        <a href="#scanner">Scanner</a>
+        <a href="#audit">Audit</a>
+        <a href="#names">Names</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__content">
+          <p class="eyebrow">Deep learning cybersecurity project prototype</p>
+          <h1 id="hero-title">Malicious browser extension detection before install.</h1>
+          <p class="lede">Paste a Firefox Add-ons URL to verify marketplace metadata, inspect risky permissions, and get a clear install recommendation.</p>
+          <div class="hero-actions">
+            <a class="button-link" href="#scanner">Start scan</a>
+            <a class="button-link button-link--ghost" href="#audit">View audit</a>
+          </div>
+        </div>
+        <div class="signal" aria-hidden="true">
+          <div class="signal__browser">
+            <div></div><div></div><div></div>
+          </div>
+          <div class="signal__row high"><span></span><strong>webRequest</strong><em>high</em></div>
+          <div class="signal__row mid"><span></span><strong>tabs</strong><em>medium</em></div>
+          <div class="signal__row low"><span></span><strong>storage</strong><em>low</em></div>
+        </div>
+      </section>
+
+      <section class="scanner" id="scanner" aria-labelledby="scanner-title">
+        <div class="scanner-shell">
+          <div class="scanner-panel">
+            <div class="section-head">
+              <p class="eyebrow">URL checker</p>
+              <h2 id="scanner-title">Check an extension listing</h2>
+            </div>
+            <form id="scan-form" class="scan-form">
+              <label for="extension-url">Extension URL</label>
+              <div class="input-row">
+                <input id="extension-url" name="url" type="url" required maxlength="2048" placeholder="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/">
+                <button type="submit">Scan URL</button>
+              </div>
+            </form>
+            <div class="sample-row" aria-label="Sample scans">
+              <button class="sample-button" type="button" data-url="https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/">Trusted sample</button>
+              <button class="sample-button" type="button" data-url="https://evil.example/proxy/downloader/password/login/coupon">Risky sample</button>
+            </div>
+            <div class="pipeline" aria-label="Detection stages">
+              <span>URL validation</span>
+              <span>Metadata lookup</span>
+              <span>Permission scoring</span>
+              <span>Risk verdict</span>
+            </div>
+          </div>
+
+          <div id="result" class="result result--empty" aria-live="polite">
+            <div>
+              <span class="badge">Waiting</span>
+              <h3>Paste a URL to start.</h3>
+              <p>The checker validates the URL, requests Mozilla Add-ons metadata when available, and scores risk from permissions and reputation signals.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="audit" id="audit" aria-labelledby="audit-title">
+        <div class="section-head">
+          <p class="eyebrow">Security audit</p>
+          <h2 id="audit-title">Built-in VAPT checklist</h2>
+        </div>
+        <div class="audit-grid">
+          <article>
+            <h3>Input hardening</h3>
+            <p>Accepts HTTPS URLs only in the metadata function, limits URL length, and never injects raw user input as HTML.</p>
+          </article>
+          <article>
+            <h3>Browser safety</h3>
+            <p>Uses strict deploy headers, no third-party scripts, no inline JavaScript, and no persistent user tracking.</p>
+          </article>
+          <article>
+            <h3>Extension safety</h3>
+            <p>The Firefox add-on uses narrow host permissions for Mozilla Add-ons and a read-only warning workflow.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="names" id="names" aria-labelledby="names-title">
+        <div class="section-head">
+          <p class="eyebrow">Tool names</p>
+          <h2 id="names-title">Good names for the project</h2>
+        </div>
+        <div class="name-list">
+          <span>Extension Sentinel</span>
+          <span>Add-on Shield</span>
+          <span>GuardFox</span>
+          <span>PlugInSight</span>
+          <span>SafeAddon AI</span>
+          <span>BrowserGuard DL</span>
+          <span>ExtVerify</span>
+          <span>AddonRisk Radar</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Educational cybersecurity tool. A low-risk result is not a guarantee of safety.</p>
+    </footer>
+
+    <script src="./risk-engine.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

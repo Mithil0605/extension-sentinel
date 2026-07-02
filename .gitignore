@@ -1,0 +1,9 @@
+node_modules/
+.netlify/
+site/.netlify/
+.DS_Store
+*.log
+.env
+.env.*
+
+deno.lock

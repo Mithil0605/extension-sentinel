@@ -1,0 +1,13 @@
+{
+  "name": "extension-sentinel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Netlify website and Firefox extension for malicious browser extension detection.",
+  "scripts": {
+    "audit": "node scripts/security-audit.js",
+    "serve": "cd site && netlify dev --dir public --functions netlify/functions --port 8888"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
